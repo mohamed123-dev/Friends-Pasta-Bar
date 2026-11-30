@@ -114,3 +114,59 @@ header nav a { padding-block: .28rem; }
 .friends .dish-image { border-radius:1rem; }
 .friends .dish-link h3 { padding:.1rem .3rem .45rem; }
 @media(max-width:700px){.friends .hero { grid-template-columns:1fr; }}
+
+/* Page composition */
+.composed { --edge:clamp(1rem,5.5vw,5.5rem); --pad:clamp(1.4rem,5vw,5.2rem); }
+.composed main { width:min(1540px,100%); margin:auto; }
+.composed header { padding:.65rem var(--edge); border:0; }
+.composed .masthead { border-bottom:1px solid currentColor; }
+.composed .redesigned { padding:var(--pad); min-width:0; }
+.composed .redesigned h2 { margin:0 0 1rem; font-size:clamp(2.25rem,4.8vw,4.5rem); }
+.composed .redesigned .intro { margin:0 0 1.25rem; }
+.composed .redesigned .cards { margin:1.4rem 0 0; }
+.composed .redesigned .cards li { min-width:0; }
+.composed .redesigned .dish-link h3 { overflow-wrap:anywhere; }
+.composed .redesigned .button { margin-top:1.15rem; }
+.composed .redesigned.visit { display:block; }
+.composed .contact p { max-width:46ch; }
+.composed .category-index { display:flex; flex-wrap:wrap; gap:.65rem 1.05rem; margin-top:1.55rem; }
+.composed .category-index a { white-space:normal; text-decoration:underline; text-underline-offset:.2em; }
+.composed figure img { border-radius:0; object-fit:cover; }
+.composed .review-panel { max-width:50rem; }
+@supports (animation-timeline:view()) {
+  @media(prefers-reduced-motion:no-preference){
+    .composed .redesigned .menu-list details,.composed .review-panel {
+      animation:restaurant-enter linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 65%;
+    }
+    .composed .redesigned .menu-list details:focus-within { animation:none; }
+    .composed .postcard img,.composed .cinema-cover img {
+      animation:cover-drift linear both;
+      animation-timeline:view();
+      animation-range:exit 0% exit 100%;
+    }
+  }
+}
+@keyframes cover-drift { to { scale:1.12; } }
+@media(prefers-reduced-motion:no-preference){
+  .composed .menu-list details[open] p { animation:menu-open .28s ease-out both; }
+}
+@keyframes menu-open { from{opacity:.35;transform:translateY(-.35rem)} }
+@media(max-width:700px){
+  .composed header { position:relative; min-height:auto; }
+  .composed header nav { justify-content:flex-start; gap:.3rem .9rem; }
+  .composed .category-index { gap:.45rem .9rem; }
+}
+
+
+.friends.composed .friends-tabs { width:max-content;max-width:calc(100% - 1rem);margin:1rem auto 0;padding:.45rem 1rem;border-radius:3rem;min-height:0;background:var(--ink);color:var(--paper); }
+.friends .friends-tabs nav { justify-content:center; }
+.friends .friends-opening { position:relative; display:grid; place-items:center; text-align:center; padding:var(--pad) var(--edge) 0; }
+.friends .friends-opening img { width:min(26rem,76vw);aspect-ratio:1;border-radius:50%;margin:auto; }
+.friends .friends-opening .hero-photo { margin-top:1.3rem; }
+.friends #cuisine { background:var(--paper); }
+.friends .redesigned .cards { display:flex; overflow:auto; padding:.9rem .35rem; gap:1.5rem; scroll-snap-type:x proximity; }
+.friends .redesigned .cards li { flex:1 0 min(17rem,75%); scroll-snap-align:start; }
+.friends .friends-local { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media(max-width:910px){.friends .friends-local{grid-template-columns:1fr}}

@@ -7,38 +7,64 @@
   <title>Friends Pasta Bar · L’Aouina</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=Bricolage+Grotesque&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=Nunito&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="interactions.js" defer></script>
 </head>
-<body class="split">
+<body class="friends">
   <a class="skip" href="#contenu">Aller au contenu</a>
   <header class="wrap">
     <a class="wordmark" href="#contenu">Friends Pasta Bar</a>
-    <nav aria-label="Navigation principale"><a href="#cuisine">La cuisine</a><a href="#visite">Nous trouver</a></nav>
+    <nav aria-label="Navigation principale"><a href="#cuisine">Cuisine</a><a href="#menu">Menu</a><a href="#avis">Avis</a><a href="#contact">Contacter</a><a href="#visite">Adresse</a></nav>
   </header>
+  <div class="page-progress" aria-hidden="true"></div>
   <main id="contenu">
     <section class="hero wrap">
       <div class="hero-copy">
         <p class="kicker">L’Aouina · Grand Tunis</p>
         <h1>Friends Pasta Bar</h1>
         <p class="tagline">Des pâtes entre amis</p>
-        <a class="button" href="#cuisine">Découvrir la cuisine</a>
+        <a class="button" href="#menu">Voir le menu</a>
       </div>
       <figure class="hero-photo">
-        <img src="assets/cuisine.jpg" alt="" width="768" height="512" fetchpriority="high">
+        <img src="assets/editorial.jpg" alt="" width="397" height="397" fetchpriority="high">
         <figcaption>Photo d’illustration</figcaption>
       </figure>
     </section>
     <section class="cuisine" id="cuisine">
       <div class="wrap">
         <p class="kicker">La cuisine</p>
-        <h2>À la carte.</h2>
+        <h2>Pâtes entre amis.</h2>
         <p class="intro">Un bar à pâtes à L’Aouina, avec une carte à consulter sur le site du restaurant.</p>
-        <ul class="cards">
-        <li><h3>Pâtes</h3><p>Consultez la carte pour choisir votre plat.</p></li>
-        <li><h3>L’adresse de L’Aouina</h3><p>Retrouvez le restaurant sur la carte avant votre visite.</p></li>
+        <ul class="cards" aria-label="Catégories de la carte">
+          <li><a class="dish-link" href="#carte-1"><div class="dish-image"><img src="assets/specialite-1.jpg" alt="" width="480" height="312" loading="lazy"></div><h3>Pâtes</h3></a></li>
+          <li><a class="dish-link" href="#carte-2"><div class="dish-image"><img src="assets/specialite-2.jpg" alt="" width="480" height="312" loading="lazy"></div><h3>L’adresse de L’Aouina</h3></a></li>
         </ul>
-        <a class="button outline" href="https://friendspastabar.digimoll.com/">Voir la carte du restaurant</a>
+      </div>
+    </section>
+    <section class="menu" id="menu">
+      <div class="wrap menu-layout">
+        <div><p class="kicker">Menu</p><h2>La carte.</h2><p class="intro">Découvrez la sélection, puis consultez les informations du restaurant pour la carte complète.</p><a class="button outline" href="https://friendspastabar.digimoll.com/">Voir la carte du restaurant</a></div>
+        <div class="menu-list">
+          <details id="carte-1"><summary>Pâtes</summary><p>Consultez la carte pour choisir votre plat.</p></details>
+          <details id="carte-2"><summary>L’adresse de L’Aouina</summary><p>Retrouvez le restaurant sur la carte avant votre visite.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="reviews" id="avis">
+      <div class="wrap review-layout">
+        <div><p class="kicker">Google Maps</p><h2>Avis des clients.</h2></div>
+        <div class="review-panel">
+          <span class="reviews-emblem" aria-hidden="true">☆</span>
+          <p>Retrouvez les notes et les avis des visiteurs sur la fiche Google Maps du restaurant.</p>
+          <a class="button outline" href="https://www.google.com/maps/search/?api=1&amp;query=Friends+Pasta+Bar+L%E2%80%99Aouina+Tunis">Lire les avis sur Google Maps</a>
+        </div>
+      </div>
+    </section>
+    <section class="contact" id="contact">
+      <div class="wrap contact-layout">
+        <h2>Contacter.</h2>
+        <div><p>Consultez les coordonnées et les informations de la succursale avant votre visite.</p><a class="button" href="tel:+21694664664">Contacter par téléphone</a></div>
       </div>
     </section>
     <section class="visit wrap" id="visite">
